@@ -1,13 +1,13 @@
 Intuition
-A sorted array lo order break avvakudadhu.
-Sorted & rotated array lo maximum okka sari matrame order break avtundi.
-So, adjacent elements compare chesi entha sarlu break ayindo count chestam.
+A sorted array has no order breaks.
+A sorted and rotated array can have at most one place where the order breaks (nums[i] > nums[i+1]).
+If the number of such breaks is more than one, the array is not sorted and rotated.
 
 Approach
-Array ni left → right traverse cheyyali
-nums[i] > nums[i+1] unte → order break
-Last element ni first element tho compare cheyyali (circular check)
-Total breaks ≤ 1 unte → true, lekapothe false
+Traverse the array and count how many times the current element is greater than the next element.
+Since rotation is circular, also compare the last element with the first element.
+If the total number of order breaks is less than or equal to 1, return true.
+Otherwise, return false.
 
 Complexity
 Time Complexity: O(n)
@@ -30,3 +30,4 @@ public:
         return count <= 1;
     }
 };
+          
