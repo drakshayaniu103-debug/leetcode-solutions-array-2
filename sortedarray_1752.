@@ -1,0 +1,32 @@
+Intuition
+A sorted array lo order break avvakudadhu.
+Sorted & rotated array lo maximum okka sari matrame order break avtundi.
+So, adjacent elements compare chesi entha sarlu break ayindo count chestam.
+
+Approach
+Array ni left → right traverse cheyyali
+nums[i] > nums[i+1] unte → order break
+Last element ni first element tho compare cheyyali (circular check)
+Total breaks ≤ 1 unte → true, lekapothe false
+
+Complexity
+Time Complexity: O(n)
+Space Complexity: O(1)
+
+Code
+class Solution {
+public:
+    bool check(vector<int>& nums) {
+        int count = 0;
+        int n = nums.size();
+        for(int i = 0; i < n - 1; i++) {
+            if(nums[i] > nums[i + 1]) {
+                count++;
+            }
+        }
+        if(nums[n - 1] > nums[0]) {
+            count++;
+        }
+        return count <= 1;
+    }
+};
